@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit UI Design"
+  short_description: "Evidence-based UI audits with actionable fixes"
+  default_prompt: "Use $audit-ui-design to audit this interface and prioritize evidence-backed fixes."
