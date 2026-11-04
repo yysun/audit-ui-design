@@ -2,6 +2,33 @@
 
 Use this rubric to make prioritization consistent without pretending design judgment is mathematically precise.
 
+## Overall verdict, required
+
+Choose one verdict for the inspected scope and support it with reasons:
+
+| Verdict | Decision criteria |
+|---|---|
+| Meets expectations | Available evidence supports the scoped primary task and a coherent visual system; no observed Blocker or Major issues remain. Minor or Polish fixes may remain. |
+| Needs revision | Concrete defects require correction, but evidence supports retaining the overall structure. Explain what works, what must change, and which task or component checks drive the decision. |
+| Substantial redesign needed | Evidence shows fundamental structure or repeated system rules undermining critical journeys or visual comprehension; isolated component fixes would leave the underlying failure in place. Name that failure and its reach. |
+| Insufficient evidence | Missing primary screens, states, or task context prevents a defensible overall assessment. State what can still be concluded from observed defects and the minimum evidence needed to decide. |
+
+Explain task support, visual coherence (hierarchy, layout, readability, and consistency), and consequential book-check results. Reference journey evidence and check/finding IDs. State the platform, states, and evidence limits; a verdict on inspected designs is not production approval or proof of user outcomes.
+
+Use `Insufficient evidence` when gaps prevent the overall decision, not merely because some secondary states were unavailable. Conversely, do not declare `Meets expectations` when a critical gap could reverse that verdict. Verdicts reflect the nature and reach of problems, not a count or average: many passes cannot cancel a critical failure, and one isolated severe defect does not automatically require redesign.
+
+## Component verification results
+
+Apply these results separately to each component/principle check. Result is distinct from finding severity.
+
+- **Pass:** observed evidence supports the applicable principle for the named state and viewport. Describe why; absence of a noticed problem alone is not evidence. A justified contextual exception may pass when its task benefit and tradeoff are explicit.
+- **Concern:** evidence suggests a problem, but missing context, behavior, or measurement prevents a definite failure judgment. State the uncertainty and how to resolve it.
+- **Fail:** direct evidence shows an applicable principle is not met, with a concrete task or design consequence. Link the issue or proposed fix.
+- **Not assessable:** the principle applies, but necessary evidence is unavailable. Name the gap; never count this as a pass.
+- **Not applicable:** the principle does not apply to this component/state; give the reason. Do not use this for missing evidence or expand a meaningless component-by-principle cross-product.
+
+For every distinct component, cover all applicable principles from the rules reference and preserve their individual results. One generic `Pass` for an entire toolbar or form cannot stand in for its hierarchy, spacing, labeling, readability, and interaction checks. Summarize irrelevant principles where useful rather than adding repetitive rows.
+
 ## Finding severity
 
 ### Blocker
@@ -30,6 +57,12 @@ Use for a credible improvement to coherence, craft, or perceived quality with li
 
 Omit confidence only when every reported finding is High. Never state an unobserved behavior as fact.
 
+## Evidence and consequence
+
+Identify evidence as **Interface observation**, **User observation**, or **Expert hypothesis**, combining labels when needed. Name the screen/state or source so the finding is inspectable. Analytics and support evidence should include the relevant population and period when available.
+
+Keep confidence in a defect separate from confidence in its consequence. For example, a reviewer can confirm that delivery cost appears late without establishing that users abandon checkout because of it. Label that impact as a hypothesis until supported by user or product evidence.
+
 ## Scope
 
 - **Isolated:** one component or state.
@@ -56,12 +89,13 @@ If a claimed issue affects none of these and violates no explicit design-system 
 Rank findings using judgment in this order:
 
 1. severity and risk to the primary task;
-2. confidence in the evidence;
-3. systemic or repeated scope;
-4. frequency and number of affected users, when known;
-5. dependency order and implementation effort.
+2. frequency and number of affected users, when known;
+3. confidence in the evidence and claimed consequence;
+4. systemic or repeated scope.
 
-Effort changes sequencing among similarly important fixes. It does not downgrade user harm.
+Unknown frequency is an evidence gap, not zero impact. Repeated screens establish design scope, not usage frequency. A plausible severe issue with weak evidence may warrant validation before implementation.
+
+Record implementation effort separately as a rough estimate with its basis, or `Unknown`. Use dependencies and effort to sequence similarly important fixes; they do not downgrade user harm.
 
 ## Strengths
 
