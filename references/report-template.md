@@ -9,8 +9,8 @@ Adapt supporting sections to the request. The overall verdict with reasons, comp
 
 [State the verdict for the inspected scope and the first decision to make. Apply the rubric; avoid implying release approval or user validation.]
 
-- **Task support:** [reason tied to journey outcome/evidence]
-- **Visual coherence:** [reason tied to hierarchy, layout, readability, or consistency checks]
+- **Visual judgment:** [name the specific elements and the relative emphasis, color, type, spacing, or component treatment that drives the verdict]
+- **Task support, if reviewed:** [separate observation tied to the journey]
 - **Decisive component results:** [check/finding IDs that determine the verdict; explain systemic versus localized impact]
 - **Limits:** [what the verdict covers and material evidence gaps]
 
@@ -24,25 +24,9 @@ Adapt supporting sections to the request. The overall verdict with reasons, comp
 - Scope: [screens, flow, component, or sample]
 - Evidence limits: [missing states or `None material`]
 
-## Critical journeys
-
-| Journey | Start | Successful completion | Observed outcome / evidence |
-|---|---|---|---|
-| [realistic task] | [entry state] | [observable criterion] | [Completed / Friction / Blocked / Not assessable; actual path and evidence reference] |
-
 ## Screen evidence
 
 [Annotated screens keyed to finding numbers when supported, or exact screenshot links and region references. Omit if no visual artifacts can be supplied; retain precise locations in findings.]
-
-## Component-by-component verification against the book
-
-Basis: [playbook-derived rules reference; identify original book pages only if actually inspected]. Inventory: [scoped screens, distinct components, repeated instances/samples, and unavailable states].
-
-| Check ID | Screen / component / state / viewport | Book principle / printed page | Observed evidence / reference | Result | Finding / disposition |
-|---|---|---|---|---|---|
-| C1 | [exact location and conditions] | [applicable principle and page range from rules reference] | [specific observation, including evidence for a pass] | Pass / Concern / Fail / Not assessable / Not applicable | [F1, retain, lower-priority fix, validation needed, evidence gap, or justified exception] |
-
-[Repeat for every inventoried component and applicable principle, including screen-level composition checks. Keep individual results visible. Identify uninspected instances when sampling repeated components; separate differing variants and states. Explain all unavailable or non-applicable checks.]
 
 ## Prioritized fixes
 
@@ -52,16 +36,26 @@ Basis: [playbook-derived rules reference; identify original book pages only if a
 
 - **Checks:** [affected check IDs; retain all affected locations in the verification record]
 - **Journey / location:** [task, step, screen, region, component, state]
-- **Evidence:** [Interface observation / User observation / Expert hypothesis; specific fact and inspectable reference]
-- **Principle:** [rule and playbook page range when applicable, or named heuristic/constraint/research evidence]
+- **Evidence:** [Interface observation / User observation / Expert hypothesis; specific element, comparison and visible property or behavior; include a screenshot/region, verified measurement, or other inspectable reference]
+- **Principle:** [Playbook rule ID and narrow printed page range when applicable, or named heuristic/constraint/research evidence]
 - **Impact:** [consequence; distinguish observed effects from hypotheses]
 - **Frequency / reach:** [known frequency or affected population and source, otherwise Unknown]
 - **Scope / confidence:** [Isolated|Repeated|Systemic] / [High|Medium|Low]
-- **Fix:** [smallest concrete change that addresses the cause]
+- **Fix:** [affected element/variant and exact direction of change in emphasis, role, contrast, spacing, type or state]
 - **Effort:** [rough estimate and basis, or Unknown; include when useful]
-- **Verify:** [retest steps and observable success criterion; user validation if needed]
+- **Verify:** [same viewport/state and observable before/after comparison; user validation if needed]
 
 [Repeat in priority order. Merge repeated symptoms into a systemic finding.]
+
+## Component-by-component verification against the book
+
+Basis: [Playbook catalog, plus any original printed pages/figures actually inspected]. Inventory: [scoped screens, distinct components, repeated instances/samples, and unavailable states].
+
+| Check ID | Screen / component / state / viewport | Playbook ID / printed page | Observed evidence / reference | Result | Finding / disposition |
+|---|---|---|---|---|---|
+| C1 | [exact location and conditions] | [applicable catalog ID and precise printed page(s)] | [specific observation, including evidence for a pass] | Pass / Concern / Fail / Not assessable / Not applicable | [F1, retain, lower-priority fix, validation needed, evidence gap, or justified exception] |
+
+[Repeat for every inventoried component and applicable principle, including screen-level composition checks. Keep individual applicable rules visible. Briefly account for catalog sections and patterns excluded from this scope. Identify uninspected instances when sampling repeated components; separate differing variants and states. Explain all unavailable or non-applicable checks.]
 
 ## What is working
 
@@ -73,15 +67,25 @@ Basis: [playbook-derived rules reference; identify original book pages only if a
 2. [Next change or shared-system fix]
 3. [Later refinement]
 
+## Critical journeys
+
+| Journey | Start | Successful completion | Observed outcome / evidence |
+|---|---|---|---|
+| [realistic task] | [entry state] | [observable criterion] | [Completed / Friction / Blocked / Not assessable; actual path and evidence reference] |
+
+[On a static screen, replace this table with one sentence about the intended task.]
+
 ## Coverage
 
 Record inspected states and conditions for each journey, including unavailable evidence. Adapt rows to scope; do not make every state mandatory.
 
 | Area | Result | Note |
 |---|---|---|
-| Task clarity and hierarchy | Pass / Concern / Not observed / Not assessable | [short evidence] |
-| Layout, spacing, and responsive fit | ... | ... |
-| Readability and visual language | ... | ... |
+| Hierarchy and visual balance | [results or main gaps] | [check IDs] |
+| Color roles and contrast | ... | ... |
+| Typography and readability | ... | ... |
+| Layout, spacing, alignment, and responsive fit | ... | ... |
+| Component treatment, elevation, and states | ... | ... |
 | Interaction, feedback, and recovery | ... | ... |
 | Cross-screen consistency | ... | ... |
 | Empty, loading, success, disabled, and permission states | ... | ... |
@@ -97,7 +101,7 @@ Record inspected states and conditions for each journey, including unavailable e
 
 ## Reporting rules
 
-- Put the decision and highest-risk issue before background explanation.
+- Lead with the visual judgment and its evidence. Put prioritized fixes before detailed checks. A serious operational finding can rank first without replacing the visual judgment.
 - Use numbered findings so the user can reference them during remediation.
 - Include the component verification record for every audit; a broad coverage summary is optional for tightly bounded reviews and never replaces component checks.
 - Use a compact journey statement for a single-screen review; do not invent a complete flow. Keep first-time reviewer walkthroughs distinct from representative-user sessions.

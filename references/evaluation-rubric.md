@@ -8,14 +8,14 @@ Choose one verdict for the inspected scope and support it with reasons:
 
 | Verdict | Decision criteria |
 |---|---|
-| Meets expectations | Available evidence supports the scoped primary task and a coherent visual system; no observed Blocker or Major issues remain. Minor or Polish fixes may remain. |
+| Meets expectations | Available evidence supports clear visual priorities and a coherent visual system within the scoped task; no observed Blocker or Major issues remain. Minor or Polish fixes may remain. |
 | Needs revision | Concrete defects require correction, but evidence supports retaining the overall structure. Explain what works, what must change, and which task or component checks drive the decision. |
 | Substantial redesign needed | Evidence shows fundamental structure or repeated system rules undermining critical journeys or visual comprehension; isolated component fixes would leave the underlying failure in place. Name that failure and its reach. |
-| Insufficient evidence | Missing primary screens, states, or task context prevents a defensible overall assessment. State what can still be concluded from observed defects and the minimum evidence needed to decide. |
+| Insufficient evidence | Missing primary screens, states, or context prevents a defensible verdict for the requested scope. State what can still be concluded from observed defects and the minimum evidence needed to decide. |
 
-Explain task support, visual coherence (hierarchy, layout, readability, and consistency), and consequential book-check results. Reference journey evidence and check/finding IDs. State the platform, states, and evidence limits; a verdict on inspected designs is not production approval or proof of user outcomes.
+Explain visual coherence (hierarchy, color roles, layout, readability, consistency) through consequential Playbook results and check/finding IDs. Reference journey evidence when available and relevant. An observable visual defect can merit revision without a demonstrated task failure. State the platform, states, and evidence limits; a verdict on inspected designs is not production approval or proof of user outcomes.
 
-Use `Insufficient evidence` when gaps prevent the overall decision, not merely because some secondary states were unavailable. Conversely, do not declare `Meets expectations` when a critical gap could reverse that verdict. Verdicts reflect the nature and reach of problems, not a count or average: many passes cannot cancel a critical failure, and one isolated severe defect does not automatically require redesign.
+Use `Insufficient evidence` when gaps prevent the requested decision, not merely because some states were unavailable. A screenshot can support a verdict on visual design even when behavior cannot be assessed. Conversely, do not declare `Meets expectations` when a critical gap could reverse that verdict. Verdicts reflect the nature and reach of problems, not a count or average: many passes cannot cancel a critical failure, and one isolated severe defect does not automatically require redesign.
 
 ## Component verification results
 
@@ -73,14 +73,14 @@ Use scope to select the fix. Do not duplicate a systemic problem as many isolate
 
 ## Impact tests
 
-A material finding should affect at least one dimension:
+A material finding should affect at least one dimension. Concrete breaks in visual hierarchy, grouping, or stylistic consistency can qualify on the visual evidence; do not require a failed journey:
 
 1. **Task completion:** Can the user identify and finish the primary job?
 2. **Comprehension:** Can the user understand content, controls, state, and consequence?
 3. **Error and recovery:** Does the design prevent mistakes and help users recover?
 4. **Efficiency:** Does it reduce unnecessary decisions, movement, memory, typing, or waiting?
 5. **Perceptual access:** Can users perceive and read the essential interface under expected conditions?
-6. **Consistency and trust:** Does the system behave predictably and feel intentionally constructed?
+6. **Visual coherence, consistency, and trust:** Does the system behave predictably and feel intentionally constructed?
 
 If a claimed issue affects none of these and violates no explicit design-system constraint, classify it as optional taste or omit it.
 

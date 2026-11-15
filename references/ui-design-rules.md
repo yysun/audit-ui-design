@@ -1,164 +1,134 @@
-# UI design rules
+# UI/UX Playbook audit checks
 
-This reference distills the evaluation principles in *The UI/UX Playbook: Learn tips, tricks and principles to design beautiful UI designs* by UXPeak. Page citations use the printed playbook page first and the physical PDF page in parentheses. The source PDF is intentionally not bundled because it is about 125 MB; these are concise evaluation rules, not a reproduction of the book.
+Primary source: UXPeak, *The UI/UX Playbook: Learn tips, tricks and principles to design beautiful UI designs*. Use the user's attached handbook or the existing workspace copy, `The+UI_UX+Playbook+-+Learn+tips+and+tricks+to+design+beautiful+UI+designs.pdf`. This edition has 144 PDF pages. Citations below use **printed pages**; add one to locate the corresponding physical PDF page. The cover and contents orient the reader; pp. 2–5 frame UI and UX, p. 109 introduces the bonus chapter, and pp. 142–143 offer next steps for learning. These framing pages do not add standalone checks.
 
-## Contents
+This catalog covers the design and interaction guidance across pp. 6–141. Use these IDs to select checks by component, state, and screen. Check every relevant rule independently and cite its narrow printed page range. Consult the original pages, including the visual comparison, when an example, exception, or threshold drives a finding. The source PDF controls over this index. If the handbook is unavailable, use the catalog and disclose that the original pages were not inspected.
 
-- Visual hierarchy and clarity
-- Spatial system and layout
-- Consistency and visual language
-- Color and typography
-- Interaction cost
-- Applied interface states
-- Interpreting the rules
+Treat prescriptions as the book's defaults or examples unless a product requirement or applicable standard makes them mandatory. Note when a platform, writing direction, accessibility need, or product convention justifies a departure. Reserve compliance claims for separate standards verification.
 
-## Visual hierarchy and clarity
+## Visual hierarchy, proximity, and clarity
 
-### Visual hierarchy - playbook pp. 6-11 (PDF pp. 7-12)
+| ID | Printed pp. | Verify in the artifact |
+|---|---|---|
+| VH01 | 6–7 | Rank primary, secondary, and destructive actions by task importance. Compare size, weight, fill, contrast, and placement. Different button hues do not create hierarchy when the buttons have equally strong treatments. |
+| VH02 | 8 | Compare the size and prominence of thumbnails, decorations, and metadata with the name, price, quantity, or other decision-critical information they support. An image that leads on a discovery screen may be secondary in a cart. |
+| VH03 | 9 | Rank the information before judging its style. In a scorecard, compare each metric value to its label and supporting detail; the role users came to read should lead. |
+| VH04 | 10 | Compare heading and body tones and the accent of the key action with nearby text and controls. Check for reversed hierarchy, such as a muted title over darker body copy. |
+| VH05 | 11 | Check whether important values or sections disappear into an undifferentiated sequence of label/value rows. Compare font size, weight, color and informative icons as separate emphasis cues. |
+| PX01 | 12 | Compare label-to-own-field and label-to-neighbor gaps, and within-group vs. between-group gaps. The book contrasts equal 28 px gaps with a 12 px label-to-field and 32 px intergroup example; test the relationship, not those exact values. |
+| CL01 | 13 | Check that simplification leaves enough context to identify the screen, object, state, and next step. |
+| CL02 | 14 | Compare task-relevant choices and copy with extra controls or options that obscure the decision. |
+| CL03 | 15 | Compare labels, selection direction, and observable behavior. In a removal UI, check whether selecting actually marks items for deletion or implies the opposite. |
 
-- Rank content and actions by importance to the user's task before styling them.
-- Use size, weight, color, contrast, and position to make the intended reading and action order visible.
-- Give the primary action clear dominance. Do not give destructive, secondary, and primary actions equal weight.
-- Prevent secondary metadata, decorative imagery, or low-value metrics from competing with the user's decision.
-- Check whether a first-time viewer can identify the screen purpose, key information, and next action within seconds.
+## Alignment, contrast, simplicity, and whitespace
 
-### Proximity - playbook p. 12 (PDF p. 13)
+| ID | Printed pp. | Verify in the artifact |
+|---|---|---|
+| AL01 | 16–17 | Identify the intended shared axes for text, images, and controls. Check both mismatched axes and elements aligned to the wrong visual reference. |
+| AL02 | 17 | Compare stable leading edges for paragraphs and lists, right-aligned comparable numbers or prices, and selective centering for short titles or calls to action. Respect the writing direction. |
+| AL03 | 18–19 | Test consistent alignment between identical components and across content lengths. When implementation is inspectable, look for a shared grid or auto layout versus manually positioned drift. |
+| CT01 | 20–21 | Inspect contrast separately for legibility, visual priority, and affordance. Compare hue, weight or type style, size, outline, and depth against the surrounding surface. |
+| CT02 | 21 | Check text over multiple images and crops, including lighter or busy areas. Where legibility falls apart, inspect whether a tone-matched overlay or blur can preserve text visibility. |
+| SI01 | 22–23 | Check that only information useful at this moment competes for space. On cart-like screens, compare decision details with oversized images, social-proof noise, and policy copy; keep necessary context. |
+| WS01 | 24–25 | Compare sidebar, toolbar, or card padding and intergroup gaps; check whether room to breathe improves reading and grouping without separating related items. Whitespace need not be white. |
+| WS02 | 26 | Compare dense versus generous spacing at the actual viewport. Use the more spacious arrangement as a starting point, then tighten where density serves the task. Avoid both crowding and broken scan paths. |
+| WS03 | 27–28 | Check repeated gaps and sizes against a consistent scale and proximity roles. The book illustrates bases of 2, 4, or 6 and warns against one-off values that disrupt rhythm; use the actual design system when known. |
 
-- Place related labels, fields, controls, and content closer together than unrelated groups.
-- Use larger separation between groups to make structure visible without relying on borders everywhere.
-- Check ambiguous label-to-control relationships and repeated lists for accidental grouping.
+## Layout, balance, and consistency
 
-### Clarity - playbook pp. 13-15 (PDF pp. 14-16)
+| ID | Printed pp. | Verify in the artifact |
+|---|---|---|
+| LY01 | 29–30 | Compare the layout's focal element with what matters to the decision, such as a purposeful image for food discovery. Check row dividers versus a simpler column arrangement for scanability and focus. |
+| LY02 | 31 | Trace the visual order of context, details, price and action, independent of style. Check whether information appears before the point where it is needed. |
+| LY03 | 32 | For choices that benefit from context, compare bare lists with selectable cards or other layouts that can add meaningful labels and cues. Verify that selected state and comparison remain clear. |
+| LY04 | 33–34 | For authoring forms that produce a visible artifact, compare the field order and composition with the final output. Consider mirroring the result when that helps a person predict it. |
+| BH01 | 35–36 | Compare the scale and occupied area of images, heading, body, and CTA. Check that individual elements retain their roles without overwhelming the composition. |
+| BH02 | 35–36 | Inspect the amount and placement of a dominant hue relative to supporting colors, backgrounds, and actions. Compare the spacing, text sizes, and component proportions as a system. |
+| CS01 | 37–39 | Compare shape and corner radius across equivalent cards, buttons, and image masks, including nested elements. Check for intended roles rather than requiring a single radius everywhere. |
+| CS02 | 39–40 | Compare primary, secondary, and tertiary treatments across repeated surfaces. Card imagery or category should not arbitrarily recolor buttons with the same role. |
+| CS03 | 41–42 | Compare repeated image masks, size, placement, and crop treatment so imagery supports a consistent scan pattern. |
+| CS04 | 42–43 | Compare height, text line counts, and bottoms of CTAs across comparable cards in a row. When copy length cannot be fixed, check shared card height and bottom-aligned CTAs without clipping content. |
+| CS05 | 44–45 | Compare icon size, detail, stroke weight and filled/outlined styles within the same role. A custom or open set is fine; mixing styles should communicate something deliberate. |
 
-- Preserve the information and context required to act; simplicity must not create ambiguity.
-- Remove overwhelming choices, competing controls, and unnecessary explanation that obscure the task.
-- Make labels, instructions, selections, and outcomes describe what the interface actually does.
-- Treat misleading copy or reversed selection logic as a functional defect, not a wording preference.
+## Visual cues, depth, and texture
 
-### Simplicity - playbook pp. 22-23 (PDF pp. 23-24)
+| ID | Printed pp. | Verify in the artifact |
+|---|---|---|
+| VC01 | 46 | Check whether the artwork or icon helps identify the concept or action faster. Compare the visual with the adjacent content and check for distraction or ambiguity. |
+| VC02 | 47–48 | Compare initials, avatars and logos as cues for sender or entity identity. Prefer an informative picture or logo when available; check whether the cue identifies the entity rather than merely decorating the list. |
+| DT01 | 49–50 | Check if a dropdown or overlay reads as a distinct plane above the page. Compare its treatment to ordinary in-page surfaces. |
+| DT02 | 51 | Compare shadow harshness and spread at actual size; sharp or heavy shadows should not make low-elevation cards dominate. |
+| DT03 | 52–53 | Inspect the shadow color against its surrounding background. Compare neutral and background-tinted treatments for color clash, especially on saturated or pastel surfaces. |
+| DT04 | 54–55 | Compare elevation roles across buttons/cards/thumbs, modals, dropdowns, and alerts. The book illustrates soft, medium, and strong variants; verify the hierarchy and repeatability of the actual system. |
+| DT05 | 55–57 | Check whether a subtle surface background or thin outline makes cards and regions distinguishable on a dashboard or similarly dense page. |
+| DT06 | 58–60 | Compare layer boundaries, dividers and backgrounds: remove redundant borders where space/color already separate sections; check that retained borders do their job without overpowering content. |
+| DT07 | 61 | Judge prominent outlines on their intent, visual softness, proportions, and fit with the rest of the UI. A thick border can pass when it reinforces focus and stays balanced. |
+| DT08 | 62–64 | For glass effects, check whether transparency and blur create useful separation and suit the brand. Compare text/controls against the actual lightest or busiest backdrop; sacrifice the effect if it loses readability. |
 
-- Keep elements that help the current task and remove those that merely fill space or advertise unrelated value.
-- Reduce cognitive load without hiding necessary comparison, context, or recovery.
-- Judge simplicity by task comprehension and completion, not by element count alone.
+## Color
 
-## Spatial system and layout
+| ID | Printed pp. | Verify in the artifact |
+|---|---|---|
+| CO01 | 65–66 | Map where the main accent is used across actions, links, decoration and content. Compare strong accents to the intended focal action. Both overuse of one accent and excessive unrelated colors can weaken meaning. |
+| CO02 | 66–68 | Compare canvas and foreground: neutral surfaces often let content and accents lead, while colored headers, splash screens, or dedicated sections can work when foreground contrast and focus hold. |
+| CO03 | 68–69 | Compare light and dark treatments where available. Check foreground legibility, layers, status colors, user preference and brand fit; do not guess an unavailable theme or mandate one for every artifact. |
+| CO04 | 69 | Check that error, warning, success, and other color-coded states convey meaning via a visible label, icon, pattern or equivalent cue as well as hue. |
+| CO05 | 70 | Compare semantic colors across screens and with expected conventions, such as red for error and green for success. Adapt tones to fit the palette without assigning contradictory roles. |
 
-### Alignment - playbook pp. 16-19 (PDF pp. 17-20)
+## Typography
 
-- Align text, controls, imagery, and cards to intentional axes or a grid.
-- Use left alignment for most left-to-right body text; use right alignment for comparable numeric values; reserve centered text for short, self-contained content.
-- Keep repeated components aligned consistently across screens and states.
-- Treat a near-miss alignment as meaningful when it breaks scan paths or makes the interface look structurally unreliable.
-
-### Contrast - playbook pp. 20-21 (PDF pp. 21-22)
-
-- Use contrast to support readability, hierarchy, focus, and recognition of interactive elements.
-- Check text over images, muted text, disabled states, boundaries, and selected states under realistic backgrounds.
-- Do not sacrifice readable contrast for trend or brand color.
-- Treat standards-based contrast testing as separate evidence; visual inspection alone cannot prove compliance.
-
-### Whitespace - playbook pp. 24-28 (PDF pp. 25-29)
-
-- Give content enough room to be read, grouped, and operated without crowding.
-- Use padding and margins consistently so spacing communicates relationships.
-- Prefer a spacing system based on a repeatable unit instead of arbitrary values.
-- Do not treat unused space as waste; use it to protect focus and legibility.
-- Avoid excessive whitespace when it fragments related content or forces unnecessary scrolling.
-
-### Layout - playbook pp. 29-34 (PDF pp. 30-35)
-
-- Arrange content in the order users need to perceive and act on it.
-- Use the viewport deliberately; preserve focus and scan paths instead of stretching every component to available width.
-- Allow creative layouts only when they retain clear grouping, order, and interaction affordances.
-- For authoring or configuration forms, consider mirroring the final output when that reduces translation effort.
-
-### Balance and harmony - playbook pp. 35-37 (PDF pp. 36-38)
-
-- Check the distribution of visual weight across image, text, controls, and empty space.
-- Keep component proportions appropriate to their importance; oversized imagery or controls should not dominate by accident.
-- Judge the screen as a system. Individually attractive elements can still create an unbalanced whole.
-
-## Consistency and visual language
-
-### Consistency - playbook pp. 37-45 (PDF pp. 38-46)
-
-- Keep equivalent actions, components, and states visually and behaviorally consistent.
-- Check shape, corner radius, button hierarchy, image treatment, card height, icon family, stroke weight, fill style, and placement.
-- Allow variation only when it communicates a real difference in meaning or state.
-- Prefer fixing the shared token or component when inconsistencies repeat.
-
-### Visual cues - playbook pp. 46-48 (PDF pp. 47-49)
-
-- Use relevant icons, imagery, avatars, and logos to accelerate recognition and explain context.
-- Ensure visual cues add meaning rather than decoration or competing focal points.
-- Pair unfamiliar or consequential icons with labels; a pictogram is not automatically understandable.
-
-### Depth and texture - playbook pp. 49-64 (PDF pp. 50-65)
-
-- Use shadow, outline, background, blur, or overlap to communicate elevation, grouping, and interaction layers.
-- Prefer subtle, coherent shadows and define a repeatable elevation system.
-- Use borders sparingly; whitespace and background contrast may separate regions with less clutter.
-- Apply glass effects only when foreground content remains readable across the actual background.
-- Break a visual-style rule only when the exception is intentional and the interface remains usable.
-
-## Color and typography
-
-### Color - playbook pp. 65-70 (PDF pp. 66-71)
-
-- Reserve the primary or accent color for meaningful emphasis and interaction. When everything is accented, nothing is prioritized.
-- Use background color deliberately and verify foreground readability in light and dark contexts.
-- Never rely on color alone to communicate status; add text, iconography, shape, or position.
-- Follow familiar status conventions unless a strong product reason and redundant signal support an exception.
-- Check whether color use is consistent across screens and component states.
-
-### Typography - playbook pp. 71-96 (PDF pp. 72-97)
-
-- Choose typefaces for readability first and keep the font family set restrained and coherent.
-- Establish hierarchy through coordinated size, weight, color, spacing, and position rather than one cue alone.
-- Use readable body sizes appropriate to platform and typeface; the playbook presents 16 px as a common web baseline, not a universal mandate.
-- Use tighter line height for short headings and more generous line height for paragraphs.
-- Break long text into paragraphs and meaningful subheadings; keep long-form text on a stable reading axis.
-- Avoid very light text colors and extra-light weights when they reduce legibility.
-- Check text/background contrast against the applicable accessibility standard when compliance matters.
-- Avoid using typography as decoration when it damages scanning, comprehension, or localization.
+| ID | Printed pp. | Verify in the artifact |
+|---|---|---|
+| TY01 | 71–73, 96 | Check the typeface against the brand, purpose, and text role. The book illustrates serif, script, and sans-serif choices for different tones and favors legible sans-serif body text as a default; judge the rendered glyphs before judging style. |
+| TY02 | 74 | If family and licensing evidence are in scope, verify that the font license fits its use. Treat unavailable licensing evidence as unknown, not a visual failure. |
+| TY03 | 74–75, 95–96 | Count deliberate type families, distinguishing weights and fallback scripts. The book favors one versatile family or one complementary heading/body pair. Check whether the pair clarifies roles and holds together visually. |
+| TY04 | 75–79 | Check the measure of actual body copy at the scoped widths. The book suggests about 45–75 characters on desktop and 30–40 on mobile; account for script, content and typeface. Compare wide and constrained line lengths and the resulting line-return path. |
+| TY05 | 80–81, 96 | Compare paragraph length, spacing between paragraphs, and informative subheadings. Check that heading weight/size supports navigation through longer copy. |
+| TY06 | 82, 85, 95–96 | Compare heading and body tones; avoid treating both identically when tone is needed for hierarchy. The book suggests softer tones instead of pure black/white for both roles, but avoid faint text and preserve readable contrast. |
+| TY07 | 83–84, 86, 95–96 | Compare heading and body weight; lighter headings can work if size or color supplies enough differentiation. Check fine strokes on small screens and less favorable backgrounds; thin styling should not erase letterforms. |
+| TY08 | 87–89, 95–96 | Compare title, body, and metadata sizes at actual scale. The book uses about 16 px as a body starting point, warns below 12 px for body in p. 89 and below 10 px more generally in p. 95; use device, typeface and legibility to interpret these cues. |
+| TY09 | 90 | For ordinary 16 px body copy the book suggests roughly 1.5–1.6× line height; compare cramped and overly disconnected lines (rough cautions below 1.2× and above 2×). Inspect rendered multiple lines. |
+| TY10 | 91, 95–96 | Compare tighter heading leading with more generous paragraph leading. The book illustrates about 1.3× at a 36 px heading; test wrapped headings for crowding and separation. |
+| TY11 | 92, 94–96 | Check text against the actual adjacent background; pp. 92 and 96 use 4.5:1 for most text and cite WCAG AA. Treat this as the book's starting point, measure when asserting a ratio, and do not infer compliance from a screenshot. |
+| TY12 | 93, 96 | Check a stable leading edge for paragraphs and lists; limit centered or trailing alignment to cases whose length, writing direction, or role supports it. |
+| TY13 | 94–96 | Assess the combined effect of color, size, weight, family, and line height on a real card or reading surface. A passing heading or body check alone does not establish a readable composition. |
 
 ## Interaction cost
 
-### Core model - playbook pp. 97-99 (PDF pp. 98-100)
+| ID | Printed pp. | Verify in the artifact |
+|---|---|---|
+| IC01 | 97–98 | Record cognitive, physical, and time cost: reading, searching, interpreting, recalling, scrolling, clicking/tapping, typing, and waiting. Check the cost mechanism, not just click count. |
+| IC02 | 99 | Check whether related controls are close and adequately sized for their input mode (Fitts's Law). |
+| IC03 | 100 | Reduce the number or complexity of simultaneous choices where decision quality is preserved. Check whether recommended/popular shortcuts have a legitimate basis. |
+| IC04 | 100–101 | Check whether dense information is chunked into meaningful groups with recognizable headings. Use working memory as a rationale, not a fixed item limit. |
+| IC05 | 102 | Compare banners, pop-ups and animation with the task area; check whether they interrupt reading or action. |
+| IC06 | 103 | Check familiar symbols/phrasing, visible options and current state, and predictable layout to reduce recall across views. |
+| IC07 | 104 | Check whether steps can be removed or combined without changing the intended outcome. |
+| IC08 | 105 | Check recurring work separately: consider bulk actions, reusable inputs, or automation where people repeatedly perform the same action. |
+| IC09 | 106–107 | Check visible versus hidden choices, e.g. color samples in context, and nearby quantity controls with stepper/direct entry as appropriate. Ensure the primary action sits near the controls that determine its outcome. |
+| IC10 | 108 | Check shortcuts such as one-click reorder only where stored information and intent make them appropriate. Preserve necessary review, clarity, and control. |
 
-Interaction cost includes mental effort, physical effort, and time. Inspect reading, scrolling, searching, interpreting, clicking, typing, waiting, remembering, correcting, and recovering.
+## Bonus component patterns
 
-### Reduction strategies - playbook pp. 99-108 (PDF pp. 100-109)
-
-- Keep related actions near their objects and give important targets an adequate hit area.
-- Reduce and organize choices; highlight recommended options only when the recommendation is legitimate.
-- Chunk dense information with clear headings and progressive disclosure.
-- Remove banners, pop-ups, animation, and unrelated visuals that interrupt the primary task.
-- Prefer recognition over recall by exposing likely actions, familiar symbols, current state, and relevant choices.
-- Remove or combine unnecessary steps, automate repetition, and preserve entered data where safe.
-- Expose frequent choices directly when hidden menus add avoidable clicks and uncertainty.
-- Measure improvement by reduced effort and error, not by click count alone.
-
-## Applied interface states
-
-These patterns come from the playbook's bonus guidance, pp. 109-141 (PDF pp. 110-142). Treat them as contextual patterns, not universal laws.
-
-- **Immediate value:** expose useful content instead of forcing users through promotional gateways.
-- **Inputs:** match field size, format, keyboard, and assistance to the expected data.
-- **Verification codes:** make entry, paste, correction, and screen-reader use work as one coherent input even if the visual treatment uses separate slots.
-- **Passwords:** avoid redundant confirmation when reveal controls and inline validation prevent errors more efficiently.
-- **Destructive actions:** label the consequence clearly, distinguish the destructive action, provide a safe exit, and follow platform placement conventions.
-- **Dense content:** divide long blocks into meaningful sections; use icons only when they improve recognition.
-- **Focused flows:** remove navigation and promotion that compete with checkout, signup, booking, or another critical completion task.
-- **Large screens:** constrain forms and reading content instead of stretching them merely to fill the viewport.
-- **Mobile reach:** keep frequent or primary actions within comfortable reach without hiding important navigation.
-- **Empty states:** explain the state and provide a relevant next action.
-- **Error states:** state what happened, preserve user work, and provide a recovery path.
-- **Navigation menus:** group related destinations and use consistent, meaningful visual cues.
-
-## Interpreting the rules
-
-- Treat the playbook as a strong visual-UI foundation, not a complete UX or accessibility standard.
-- Prefer the user's task, evidence, platform convention, localization, and design system over mechanical compliance with a heuristic.
-- Distinguish defects from taste. A deviation is a finding only when it creates a credible consequence or breaks an explicit constraint.
-- Prefer systemic fixes to isolated pixel changes when several findings share a cause.
+| ID | Printed pp. | Verify in the artifact |
+|---|---|---|
+| BP01 | 110–112 | Compare a gateway banner with directly showing a curated useful sample or list, including an appropriate way to explore more. |
+| BP02 | 113, 115 | Match field size and treatment to expected data; compare compact CVC, expiry, and ZIP fields with generic full-width fields. |
+| BP03 | 113–114 | For fixed-length verification codes, check whether slots or another visible pattern communicate the number of digits and make individual characters readable. Assess paste, keyboard and screen-reader behavior separately when relevant. |
+| BP04 | 116–117 | Compare duplicate password entry with a single field and clear reveal/hide affordance. Check whether a person can verify what they entered without repeating it. |
+| BP05 | 118 | Check that password requirements and their validation are visible during entry so a person can correct the problem before submitting. |
+| BP06 | 119–120 | Check that the destructive action uses a specific label and recognizable destructive treatment, rather than a positive color or ambiguous confirmation. |
+| BP07 | 120 | Check that a clear Cancel action provides an obvious safe exit from the confirmation. |
+| BP08 | 120–121 | Check button order. The book illustrates Cancel left/Delete right for LTR; follow platform/locale conventions where they differ. |
+| BP09 | 122–123 | Break long product copy into meaningful groups. Check whether visual cues such as ticks or stars help people scan the content instead of adding noise. |
+| BP10 | 124 | If width supports it, compare a two-column feature layout with a single block. Check side-by-side scanability, visual balance, and reading order. |
+| BP11 | 125–126 | Consider decision-support evidence the brief omits (such as benefits, testimonials, or a side-by-side comparison). Tie suggestions to a user question or information gap; keep unrelated material out, and label speculative additions as opportunities. |
+| BP12 | 127–128 | Check that signup, booking or checkout keeps attention on completion. A relevant brand image can stay if it has no competing CTA or message and does not displace the task. |
+| BP13 | 129–130 | At large widths, compare full-width stretched inputs and buttons against a focused form column with intentional surrounding space. Preserve the space required by the content. |
+| BP14 | 131–132 | For overlapping images, check depth, crop, color harmony, and clear separation. The example uses a background-colored outline between overlapping elements; see whether boundaries stay distinct. |
+| BP15 | 133–135 | Check whether commonly used mobile controls and CTAs sit within likely one-hand reach and remain visible with the actual viewport, content and states. |
+| BP16 | 135–136 | Check whether an empty state explains the condition or benefit, offers a relevant next action, and uses examples, tips or illustration only when they help someone get started. |
+| BP17 | 137 | Check that an error names what went wrong, gives an actionable recovery path, and uses a visual style coherent with the rest of the interface. |
+| BP18 | 138–139 | Check that a 404 offers useful destinations or suggestions. Brand illustration, copy or interaction can help if recovery remains the focal point. |
+| BP19 | 140–141 | Check whether dropdown icons communicate the destination alongside its label. Group related options under meaningful categories. |
+| BP20 | 141 | Check that dropdown imagery is reserved for items that merit extra context or emphasis; avoid filling every row with a competing image. |

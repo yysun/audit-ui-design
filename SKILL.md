@@ -1,23 +1,24 @@
 ---
 name: audit-ui-design
 metadata:
-  version: "1.1.0"
-description: Review UI/UX through critical user journeys and component-by-component checks against the UI/UX Playbook. Use for screenshots, Figma exports, prototypes, live interfaces, and local frontends. Deliver an overall verdict with reasons, book-referenced component verification, and prioritized fixes. Distinguish expert hypotheses from validated user problems; do not claim complete user research or accessibility conformance.
+  version: "1.2.0"
+description: Audit visual UI design on screenshots, Figma exports, prototypes, live interfaces, and local frontends. Identify concrete issues in hierarchy, color roles, typography, spacing, alignment, and component states against the UI/UX Playbook. Use task context to judge impact; use an operational audit for workflow effort alone.
 ---
 
 # Audit UI Design
 
-Start with what users need to accomplish and what success looks like. Evaluate how the interface supports that journey, including structure, interaction, visual clarity, and recovery. Produce evidence-backed decisions, not generic design advice or taste presented as fact.
+Use the UI/UX Playbook as the primary audit standard. Start from the rendered interface. Determine what stands out, what belongs together, and what each visual style means. Use the primary user task to judge whether those choices work. Finding that a user can finish a flow does not establish that its visual design works.
 
 ## Load the references
 
-- Read [references/ui-design-rules.md](references/ui-design-rules.md) fully before every audit, then select the principles applicable to each component. It distills the book; do not claim to have inspected original book pages unless you did.
+- Read [references/visual-inspection.md](references/visual-inspection.md) for the visual pass, including how to compare elements, substantiate observations, and specify fixes.
+- Read the full [Playbook check catalog](references/ui-design-rules.md) before every audit and use its rule IDs to cover all applicable details. Locate the user-supplied original in the attachments or project workspace. When available, read the original pages for the applicable checks and inspect their figures where the visual example matters. Use the catalog alone if the PDF is unavailable and say so.
 - Read [references/evaluation-rubric.md](references/evaluation-rubric.md) before assigning severity, confidence, or any score.
 - Use [references/report-template.md](references/report-template.md) to structure the result. Adapt supporting sections, but always include the three required outputs below unless the user explicitly limits the deliverable.
 
 ## Required outputs
 
-1. **Overall verdict with reasons:** choose a verdict from the rubric and explain task support, visual coherence, and the most consequential component results. Tie reasons to evidence and state the inspected scope and material limits.
+1. **Overall verdict with reasons:** choose a verdict from the rubric and name the decisive visual findings and their consequences. Include task support when reviewed. Tie reasons to evidence and state the inspected scope and material limits.
 2. **Component-by-component book verification:** show what was checked, which playbook principles and pages apply, the evidence, and each result, including passes and unavailable checks. A journey summary or broad coverage table cannot replace this record.
 3. **Prioritized fixes:** link actionable fixes to failed or concerning checks, with severity, consequence, and verification. If no fixes are justified, explicitly say so; do not manufacture issues.
 
@@ -32,66 +33,45 @@ Adapt depth instead of asking the user to choose a named mode.
 
 ## Audit workflow
 
-### 1. Establish context and success
+### 1. Establish context and capture the interface
 
-Identify or reasonably infer:
+Identify the primary user, the purpose of the screen, and the content or action that should lead. Note the design stage, viewport, state, and relevant design-system or brand constraints. State reasonable assumptions; ask only when missing context materially changes the judgment.
 
-- the primary users, their main tasks, experience level, and constraints;
-- the business goal and the user outcome that would demonstrate success;
-- the design stage: concept, prototype, or live product;
-- the platform, device, viewport, and relevant state;
-- known product, brand, or design-system constraints.
+Inspect the actual screenshot, rendered design, or live UI before judging it. Capture the first visible viewport of each scoped screen and inspect relevant component states at their actual size. Review responsive behavior when in scope. Source code and DOM can confirm rendered details but cannot replace visual inspection.
 
-Ask a question only when missing context would materially change the judgment. Otherwise state the assumption and proceed.
+### 2. Inspect the visual design before walking flows
 
-### 2. Choose critical journeys
+Use the [visual inspection guide](references/visual-inspection.md). For every scoped screen, compare its intended reading and action order with the order implied by size, weight, contrast, color, and placement. Then inspect local groups and component variants. Name the elements that compete or should be seen together and the specific visual properties that cause the result.
 
-- For a product or multi-screen review, select three to five realistic tasks based on user importance, business consequence, and risk. Follow explicit scope; use fewer when only one flow or screen is supplied.
-- Define each journey's starting condition, intended outcome, and observable completion criterion before judging the design.
-- Include a consequential decision or recovery task where relevant, not only the happy path.
-- For a static screen, identify its role in the journey and which preceding or subsequent steps are unavailable. Do not invent missing screens.
+Check these dimensions wherever applicable, even when the screen works functionally:
 
-### 3. Acquire evidence and walk each journey
+1. **Hierarchy and balance:** first focal point, supporting information, primary versus secondary actions, and distribution of visual weight.
+2. **Color and contrast:** roles for accents, status, selection, and actions; foreground/background legibility; redundant non-color cues.
+3. **Typography:** distinct text roles, weight, line height, density, and readability at the supplied viewport.
+4. **Spacing, alignment, and grouping:** within-group versus between-group gaps, shared axes, padding, and proportions.
+5. **Components and states:** equivalent variants, selected/disabled/focus treatment, icon style, boundaries, and elevation.
 
-- Inspect the actual screenshot, design, rendered page, or running interface before judging it.
-- For a live URL or local frontend, capture the relevant viewport and states. Inspect responsive behavior when it is in scope.
-- Walk each available journey as a first-time user, using only information the interface reveals. Record the actual path, friction, feedback, and whether the completion criterion was met.
-- At each step ask: Where am I? What can I do next? Do I have enough information to decide? Did the action work? Can I go back, correct it, or recover?
-- A reviewer walkthrough is expert evidence, not a session with a representative user.
-- For variants, compare them against the same user task and constraints.
-- Do not infer hidden behavior from a static image. Mark it `Not assessable` or lower confidence.
-- Treat source code as supporting evidence, not a substitute for inspecting the rendered UI.
+Record concrete visual observations or evidence gaps for applicable dimensions. Use measured values or verified design tokens when obtainable and useful; otherwise describe visible relationships. Do not infer user gaze from visual prominence. Do not invent pixel values, source tokens, contrast ratios, or brand rules.
 
-### 4. Review structure, interaction, and visual clarity
+### 3. Verify each component against the book
 
-Inventory the distinct visible regions and components on each scoped screen: for example, app shell, navigation, headings, toolbars, filters, buttons, inputs, tables, cards, dialogs, and state messages. Include a screen-level row for hierarchy, layout, and balance; a collection of individually acceptable controls does not establish a coherent screen.
+Inventory visible regions and distinct components on each scoped screen, such as navigation, headings, toolbars, buttons, fields, tables, cards, dialogs, and state messages. Include screen-level composition checks: individually sound controls can still compete when combined.
 
-For each component and relevant state:
+- Apply all relevant principles from the rules reference. Use a row per component and applicable Playbook rule with a stable check ID, exact location/state/viewport, rule ID and printed page, evidence, and rubric result. If one defect implicates several rules, keep their check results distinct and link them to the same finding. A section name or an adjective alone is not evidence for a pass or failure.
+- Preserve passes, justified exceptions, and evidence gaps. Account for all catalog sections in scope; briefly group rules excluded for the same reason (for example, no dark theme supplied or no overlapping imagery). Use `Not assessable` when a relevant rule lacks evidence and `Not applicable` when its design pattern does not occur. Group repeated instances only when the inspected locations and sample are explicit. Separate variants that differ in visual treatment or outcome.
+- Document visual issues that affect reading, emphasis, grouping, or consistency even if nobody has demonstrated a task failure. Use the rubric to distinguish material defects, optional polish, and matters of taste.
 
-- Select all applicable principles from the complete rules reference, not only principles that explain an already-noticed defect.
-- Record a row per component/principle check with a stable check ID, exact location/state/viewport, principle and playbook page range, observed evidence, and `Pass`, `Concern`, `Fail`, `Not assessable`, or `Not applicable` using the rubric.
-- Keep satisfactory checks visible. Explain uncertainty or non-applicability; missing evidence is never a pass. Identify justified exceptions to a book recommendation and explain why they serve the task.
-- Group genuinely identical repeated instances only when you name their locations and inspected sample. Record meaningful variants and differing results separately; do not imply uninspected instances were verified.
+### 4. Walk journeys where they answer a design question
 
-Use these passes to guide the checks and explain where a journey succeeds or breaks down:
+For a static screen, state the user task in one sentence and judge the visible design. Mark material behavior that cannot be assessed. For a live or multi-screen review, walk the tasks needed to confirm the findings or meet the requested scope. A full flow review may warrant several paths, including recovery.
 
-1. **Task comprehension:** navigation, information hierarchy, terminology, primary action, content order, and misleading cues.
-2. **Spatial system:** proximity, alignment, whitespace, layout, balance, consistency, and responsive fit.
-3. **Visual language:** contrast, color, typography, icons, imagery, depth, texture, and state differentiation.
-4. **Interaction cost:** controls, defaults, unnecessary decisions or steps, repeated work, hidden options, recall between screens, target placement, input effort, feedback, recovery, and mobile reach.
-5. **System behavior:** repeated components, cross-screen consistency, empty/error/success states, and design-system causes.
+Define the intended outcome and an observable completion criterion before walking a flow. Record actual friction, feedback, and completion. Match variants to the same task and constraints. A reviewer walkthrough is expert evidence; distinguish it from observed user behavior. If the user asks for visual critique, prioritize inspecting relevant views and states over tracing end-to-end paths.
 
-Evaluate principles in context. A deliberate exception is acceptable when it improves the task and preserves readability, predictability, and access.
+### 5. Inspect relevant states and conditions
 
-Where the artifact permits, check keyboard operation, focus visibility, smaller viewports, enlarged text, and longer content. Record conditions tested and gaps; a screenshot cannot establish keyboard behavior or accessibility conformance.
+Review applicable loading, empty, error, success, disabled, focused, and permission states. Check whether each state looks different enough, retains context, and explains what changed or what to do next. Where the artifact permits and scope warrants, check keyboard focus, smaller viewports, enlarged text, and longer content. A screenshot cannot establish keyboard behavior or accessibility conformance.
 
-### 5. Inspect less visible states
-
-For the selected journeys, inspect relevant empty, loading, error, success, disabled, and permission states. Check invalid input, missing data, interrupted tasks, and recovery. Review destructive actions for clear consequences, safe exit, and undo or recovery where appropriate; do not execute irreversible actions merely to inspect them.
-
-For AI products, also check whether users understand capabilities and limitations, can inspect consequential outputs, and can correct, interrupt, or undo actions where relevant.
-
-Mark states as inspected, unavailable, or outside scope. Do not treat unavailable evidence as a pass or require every state for every artifact.
+Inspect consequences and recovery for relevant destructive or AI-assisted actions without executing irreversible actions just to observe them. Mark unavailable states explicitly; do not assume hidden behavior or require every state for every artifact.
 
 ### 6. Validate important assumptions
 
@@ -104,16 +84,16 @@ Mark states as inspected, unavailable, or outside scope. Do not treat unavailabl
 
 Every finding must connect:
 
-`journey and location -> observed evidence -> principle -> user or business consequence -> priority -> concrete fix -> verification`
+`location and element -> visual comparison or behavior -> principle -> consequence -> priority -> specific change -> verification`
 
 For each finding:
 
 - name the exact screen, region, component, or state;
-- describe what is visible without exaggeration;
-- cite the relevant playbook page range when the finding uses a rule from the rules reference; otherwise name the applicable heuristic, product constraint, or research evidence without attributing it to the playbook;
+- for a visual finding, identify the relevant element and comparison (another element, state, background, or verified reference), the properties that differ or clash, and why that relationship matters;
+- cite the rule ID and its narrow printed page or range when the finding uses the Playbook; otherwise name the applicable heuristic, product constraint, or research evidence without attributing it to the playbook;
 - explain the effect on task completion, comprehension, error risk, efficiency, access, or trust;
-- propose the smallest fix that addresses the cause, not merely the symptom;
-- distinguish observed consequences from hypotheses, and state how to verify the fix against the journey's success criterion.
+- propose the smallest fix that addresses the cause. Name which element or shared style changes and how its relative emphasis, role, grouping, or legibility should change;
+- distinguish observed consequences from hypotheses, and state what should visibly change at the same viewport and state or how the fix should affect the scoped task.
 
 Merge repeated symptoms into one systemic finding, referencing every affected check ID. Preserve the component verification rows; grouping fixes must not erase coverage. Do not manufacture a finding for every passed check.
 
@@ -126,15 +106,15 @@ Merge repeated symptoms into one systemic finding, referencing every affected ch
 
 ### 8. Report and, when requested, recheck
 
-- Lead with an explicit overall verdict from the rubric and evidence-backed reasons. Synthesize journey outcomes and component checks; do not substitute a list of problems or an unexplained adjective for the verdict.
+- Lead with an explicit overall verdict from the rubric and evidence-backed reasons. Name the visual evidence that drives the verdict. Summarize workflow results separately when reviewed; an operational finding can outrank a visual issue without displacing the visual assessment.
 - Include the component verification table and prioritized fixes even in a short review. Scale the rows to the scoped artifact; follow explicit user requests to restrict the output.
 - Include strengths only when direct evidence supports them.
-- Include journey outcomes, a prioritized improvement list, and annotated screens when evidence capture and annotation are supported. Otherwise link or identify exact screens and regions; do not claim annotations were produced.
+- Include annotated screens when supported, or link to the exact screen and identify the affected region. Put the prioritized fixes before the detailed verification table in the main report.
 - Separate rule violations from optional stylistic improvements.
 - If the user asks for implementation, audit first, change the interface, capture affected states again, and retest the affected journeys against their completion criteria. Distinguish a verified interface correction from a user outcome that still needs validation.
 - If the user asks only for evaluation, do not modify the design or code.
 
-Before delivery, confirm that the verdict follows the rubric, every inventoried component has recorded checks or an explicit evidence gap, every applicable book check has a result and evidence, and every failed/concerning check links to a prioritized fix or an explicit disposition (such as lower priority or validation needed). Confirm the three required outputs are present. This completion check applies even when no material issues are found.
+Before delivery, confirm that the visual verdict is supported by named elements and observable relationships, every Playbook section has been considered within scope, every inventoried component has recorded checks or an explicit evidence gap, every applicable book check has a result and evidence, and every failed/concerning check links to a prioritized fix or an explicit disposition (such as lower priority or validation needed). Confirm the three required outputs are present. This completion check applies even when no material issues are found.
 
 ## Guardrails
 

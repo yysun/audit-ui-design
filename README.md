@@ -1,18 +1,18 @@
 # Audit UI Design
 
-Version: **1.1.0**
+Version: **1.2.0**
 
 An evidence-based Codex skill for reviewing screenshots, Figma exports, live interfaces, local frontends, and multi-screen product flows.
 
-The skill starts with user goals and critical journeys, then verifies each scoped component against the applicable principles in its UI/UX Playbook rules reference. Every audit delivers an overall verdict with reasons, a component verification record, and prioritized fixes. Expert hypotheses remain separate from observed user problems.
+The UI/UX Playbook is the primary standard. The skill inspects the actual interface first, then checks each scoped screen and component against the applicable page-specific Playbook rules. Task context explains why a visual detail matters; live walkthroughs are used when they answer a design question. Every audit delivers an overall verdict with reasons, a component verification record, and prioritized fixes. Expert hypotheses remain separate from observed user problems.
 
 ## What it audits
 
-- Critical journeys, first-time-user comprehension, and observable completion criteria
 - Task clarity, hierarchy, navigation, and primary actions
 - Layout, alignment, spacing, balance, and responsive fit
 - Typography, color, contrast, icons, imagery, and state differentiation
-- Interaction cost, feedback, error prevention, recovery, and mobile reach
+- Playbook patterns for forms, icons, shadows, borders, dropdowns, empty and error states
+- Interaction cost, feedback, error prevention, recovery, and mobile reach when relevant
 - Cross-screen consistency and systemic component or token problems
 - Empty, loading, error, success, disabled, permission, and interrupted-task states where relevant
 - Keyboard operation, focus, smaller viewports, enlarged text, and longer content when testable
@@ -35,7 +35,7 @@ Restart Codex if the skill does not appear in the current session.
 Attach or reference the interface you want reviewed, then invoke the skill:
 
 ```text
-Use $audit-ui-design to audit this checkout flow. Prioritize the five issues most likely to hurt completion.
+Use $audit-ui-design to review these screens against the UI/UX Playbook. Show me which elements compete for attention, where colors miscommunicate meaning, and what to change.
 ```
 
 Other useful prompts:
@@ -54,13 +54,13 @@ The skill works best when you provide direct visual or interactive evidence, the
 
 Every audit requires these three outputs unless you explicitly restrict the deliverable:
 
-1. **Overall verdict with reasons:** `Meets expectations`, `Needs revision`, `Substantial redesign needed`, or `Insufficient evidence`, supported by task outcomes, visual coherence, and decisive component checks.
-2. **Component-by-component book verification:** exact component/state, applicable principle and book page range, observed evidence, result, and finding or disposition. Results include `Pass`, `Concern`, `Fail`, `Not assessable`, and `Not applicable`; satisfactory checks and evidence gaps remain visible.
+1. **Overall verdict with reasons:** `Meets expectations`, `Needs revision`, `Substantial redesign needed`, or `Insufficient evidence`, supported by specific visual evidence and decisive component checks. Include task outcomes where reviewed.
+2. **Component-by-component book verification:** exact component/state, applicable Playbook rule ID and printed page, observed evidence, result, and finding or disposition. Results include `Pass`, `Concern`, `Fail`, `Not assessable`, and `Not applicable`; satisfactory checks and evidence gaps remain visible.
 3. **Prioritized fixes:** the most consequential issues, linked to component checks, with impact, concrete changes, and observable verification steps. If no fixes are justified, the report says so explicitly.
 
-The expert workflow remains: establish context, choose critical journeys, walk them as a first-time user, review structure and visual clarity, inspect less visible states, validate assumptions, prioritize findings, and report/recheck. Journey outcomes, annotated screens when supported, and validation gaps supply the evidence behind the required outputs.
+The audit starts with each screen’s reading order, then examines groups, components, and their visible states. A finding names the elements being compared, which properties create the issue, and the smallest change that can be verified at the same viewport.
 
-The usual 5-10 expanded findings do not limit component coverage. Repeated components may share checks when their locations and inspected samples are explicit; meaningful differences are recorded separately. The rules reference is a distillation of the book, not a claim that every original page was inspected.
+The usual 5-10 expanded findings do not limit component coverage. Repeated components may share checks when their locations and inspected samples are explicit; meaningful differences are recorded separately. The catalog maps the full design guidance, including bonus patterns, to individual checks. Use the attached or workspace PDF as the source and open original pages for applicable details. Installations without the PDF can use the bundled catalog and should disclose that evidence limit.
 
 Priority reflects task impact, known frequency or reach, and strength of evidence; effort is estimated separately when useful. The report separates material usability problems from optional stylistic improvements and consolidates repeated symptoms into systemic findings.
 
@@ -74,13 +74,15 @@ audit-ui-design/
 └── references/
     ├── evaluation-rubric.md
     ├── report-template.md
-    └── ui-design-rules.md
+    ├── ui-design-rules.md
+    └── visual-inspection.md
 ```
 
 - `SKILL.md` defines the audit workflow and guardrails.
 - `evaluation-rubric.md` defines overall verdicts, component check results, severity, confidence, scope, and optional scoring.
 - `report-template.md` keeps audits concise, evidence-backed, and actionable.
-- `ui-design-rules.md` contains the visual and interaction principles used during evaluation.
+- `ui-design-rules.md` maps Playbook details to check IDs and printed pages.
+- `visual-inspection.md` explains how to collect visual evidence and write concrete fixes.
 
 ## Boundaries
 
