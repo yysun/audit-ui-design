@@ -1,7 +1,7 @@
 ---
 name: audit-ui-design
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 description: Audit visual UI design on screenshots, Figma exports, prototypes, live interfaces, and local frontends against the UI/UX Playbook. Review layout, spacing, and grouping first, then visual hierarchy, then typography, color, and component states. Rank fixes by user impact. Use an operational audit for workflow effort alone.
 ---
 
@@ -88,7 +88,7 @@ For each finding:
 
 - name the exact screen, region, component, or state;
 - for a visual finding, identify the relevant element and comparison (another element, state, background, or verified reference), the properties that differ or clash, and why that relationship matters;
-- cite the rule ID and its narrow printed page or range when the finding uses the Playbook; otherwise name the applicable heuristic, product constraint, or research evidence without attributing it to the playbook;
+- state the applicable rule in plain language and cite its ID and printed page range when it comes from the Playbook. For product conventions or other standards, name their source;
 - explain the effect on task completion, comprehension, error risk, efficiency, access, or trust;
 - propose the smallest fix that addresses the cause. Name which element or shared style changes and how its relative emphasis, role, grouping, or legibility should change;
 - distinguish observed consequences from hypotheses, and state what should visibly change at the same viewport and state or how the fix should affect the scoped task.
@@ -108,6 +108,7 @@ Merge repeated symptoms into one systemic finding, referencing every affected ch
 - Include the component verification table and prioritized fixes even in a short review. Scale the rows to the scoped artifact; follow explicit user requests to restrict the output.
 - Include strengths only when direct evidence supports them.
 - Include annotated screens when supported, or link to the exact screen and identify the affected region. Put the prioritized fixes before the detailed verification table in the main report.
+- Give each screenshot, comparison, or screenshot group a self-contained title or caption that names the rule and what to compare. Use the same convention in PDFs, appendices, and evidence indexes. Use rule IDs and source pages for citations, and label internal links with the rule or checked behavior. For example, “Proximity (PX01): Keep the label closer to its own field than to the next field.”
 - Separate rule violations from optional stylistic improvements.
 - If the user asks for implementation, audit first, change the interface, capture affected states again, and retest the affected journeys against their completion criteria. Distinguish a verified interface correction from a user outcome that still needs validation.
 - If the user asks only for evaluation, do not modify the design or code.

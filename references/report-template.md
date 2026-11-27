@@ -26,7 +26,7 @@ Adapt supporting sections to the request. The overall verdict with reasons, comp
 
 ## Screen evidence
 
-[Annotated screens keyed to finding numbers when supported, or exact screenshot links and region references. Omit if no visual artifacts can be supplied; retain precise locations in findings.]
+[Annotated screens when supported, or exact screenshot links and region references. For each screenshot or comparison group, name the rule and state the visible relationship or behavior to compare. Use meaningful rule or behavior text for evidence links. Retain precise locations in findings when no visual artifact is available.]
 
 ## Prioritized fixes
 
@@ -37,7 +37,7 @@ Adapt supporting sections to the request. The overall verdict with reasons, comp
 - **Checks:** [affected check IDs; retain all affected locations in the verification record]
 - **Journey / location:** [task, step, screen, region, component, state]
 - **Evidence:** [Interface observation / User observation / Expert hypothesis; specific element, comparison and visible property or behavior; include a screenshot/region, verified measurement, or other inspectable reference]
-- **Principle:** [Playbook rule ID and narrow printed page range when applicable, or named heuristic/constraint/research evidence]
+- **Principle:** [rule in plain language, followed by the Playbook ID and narrow printed page range or other named source]
 - **Impact:** [consequence; distinguish observed effects from hypotheses]
 - **Frequency / reach:** [known frequency or affected population and source, otherwise Unknown]
 - **Scope / confidence:** [Isolated|Repeated|Systemic] / [High|Medium|Low]
@@ -51,9 +51,9 @@ Adapt supporting sections to the request. The overall verdict with reasons, comp
 
 Basis: [Playbook catalog, plus any original printed pages/figures actually inspected]. Inventory: [scoped screens, distinct components, repeated instances/samples, and unavailable states].
 
-| Check ID | Screen / component / state / viewport | Playbook ID / printed page | Observed evidence / reference | Result | Finding / disposition |
+| Check ID | Screen / component / state / viewport | Rule and citation | Observed evidence / reference | Result | Finding / disposition |
 |---|---|---|---|---|---|
-| C1 | [exact location and conditions] | [applicable catalog ID and precise printed page(s)] | [specific observation, including evidence for a pass] | Pass / Concern / Fail / Not assessable / Not applicable | [F1, retain, lower-priority fix, validation needed, evidence gap, or justified exception] |
+| C1 | [exact location and conditions] | [plain-language rule, catalog ID and printed pages] | [specific observation, including evidence for a pass] | Pass / Concern / Fail / Not assessable / Not applicable | [F1, retain, lower-priority fix, validation needed, evidence gap, or justified exception] |
 
 [Repeat for every inventoried component and applicable principle, including screen-level composition checks. Keep individual applicable rules visible. Briefly account for catalog sections and patterns excluded from this scope. Identify uninspected instances when sampling repeated components; separate differing variants and states. Explain all unavailable or non-applicable checks.]
 

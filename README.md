@@ -1,6 +1,6 @@
 # Audit UI Design
 
-Version: **1.3.0**
+Version: **1.3.1**
 
 An evidence-based Codex skill for reviewing screenshots, Figma exports, live interfaces, local frontends, and multi-screen product flows.
 
@@ -59,6 +59,8 @@ Every audit requires these three outputs unless you explicitly restrict the deli
 3. **Prioritized fixes:** the most consequential issues, linked to component checks, with impact, concrete changes, and observable verification steps. If no fixes are justified, the report says so explicitly.
 
 The visual pass starts with layout, spacing, and grouping, then reviews visual hierarchy, then the remaining applicable Playbook rules. A finding names the elements being compared, which properties create the issue, and the smallest change that can be verified at the same viewport.
+
+Screenshot captions and evidence indexes state the rule and what the reader should compare. Rule IDs and printed pages identify the source.
 
 The usual 5-10 expanded findings do not limit component coverage. Repeated components may share checks when their locations and inspected samples are explicit; meaningful differences are recorded separately. The catalog maps the full design guidance, including bonus patterns, to individual checks. Use the attached or workspace PDF as the source and open original pages for applicable details. Installations without the PDF can use the bundled catalog and should disclose that evidence limit.
 
