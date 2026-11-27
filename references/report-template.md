@@ -11,7 +11,7 @@ Adapt supporting sections to the request. The overall verdict with reasons, comp
 
 - **Visual judgment:** [start with layout, spacing, and grouping evidence. Follow with hierarchy, then other visual checks that drive the verdict]
 - **Task support, if reviewed:** [separate observation tied to the journey]
-- **Decisive component results:** [check/finding IDs that determine the verdict; explain systemic versus localized impact]
+- **Decisive component results:** [titles of the decisive checks or findings and their checked impact]
 - **Limits:** [what the verdict covers and material evidence gaps]
 
 ## Audit context
@@ -26,18 +26,24 @@ Adapt supporting sections to the request. The overall verdict with reasons, comp
 
 ## Screen evidence
 
-[Annotated screens when supported, or exact screenshot links and region references. For each screenshot or comparison group, name the rule and state the visible relationship or behavior to compare. Use meaningful rule or behavior text for evidence links. Retain precise locations in findings when no visual artifact is available.]
+[Keep this Markdown evidence index with the report. Link each key finding or check directly to the original images using relative paths where possible, and identify the region. Record the verification result and measured change when available. After fixes, link to the PDF comparison. Name the design rule and visible relationship in each caption.]
+
+| View ID / finding | Screen, state, viewport, and region | Baseline | Audit-close evidence | After fix |
+|---|---|---|---|---|
+| [stable ID] | [task, state, dimensions, and anchor or scroll position] | [original image and version] | [baseline reference or additional image] | [matched original image and version, status, or evidence gap] |
+
+[Use one entry per distinct view. With a read-only audit, omit the after-fix column. Record capture conditions and any differences needed to interpret the evidence. Use precise screen locations if visual evidence is unavailable.]
 
 ## Prioritized fixes
 
 [If none are warranted, explicitly state that no material fixes are supported by the inspected evidence, and identify any remaining validation gaps. Otherwise list fixes below in priority order.]
 
-### F1. [Blocker|Major|Minor|Polish] - [judgment as a concise title]
+### [Optional F1.] [Blocker|Major|Minor|Polish] · [specific problem in a concise title]
 
-- **Checks:** [affected check IDs; retain all affected locations in the verification record]
+- **Checks:** [titles of affected checks, with IDs when useful. Retain all affected locations]
 - **Journey / location:** [task, step, screen, region, component, state]
 - **Evidence:** [Interface observation / User observation / Expert hypothesis; specific element, comparison and visible property or behavior; include a screenshot/region, verified measurement, or other inspectable reference]
-- **Principle:** [rule in plain language, followed by the Playbook ID and narrow printed page range or other named source]
+- **Principle:** [rule in plain language and source name or link when useful. List any code in the identifier key]
 - **Impact:** [consequence; distinguish observed effects from hypotheses]
 - **Frequency / reach:** [known frequency or affected population and source, otherwise Unknown]
 - **Scope / confidence:** [Isolated|Repeated|Systemic] / [High|Medium|Low]
@@ -49,11 +55,11 @@ Adapt supporting sections to the request. The overall verdict with reasons, comp
 
 ## Component-by-component verification against the book
 
-Basis: [Playbook catalog, plus any original printed pages/figures actually inspected]. Inventory: [scoped screens, distinct components, repeated instances/samples, and unavailable states].
+Basis: [Playbook catalog and any original material consulted]. Inventory: [scoped screens, distinct components, repeated instances/samples, and unavailable states].
 
-| Check ID | Screen / component / state / viewport | Rule and citation | Observed evidence / reference | Result | Finding / disposition |
+| Check title / optional ID | Screen / component / state / viewport | Named rule | Observed evidence / reference | Result | Finding / disposition |
 |---|---|---|---|---|---|
-| C1 | [exact location and conditions] | [plain-language rule, catalog ID and printed pages] | [specific observation, including evidence for a pass] | Pass / Concern / Fail / Not assessable / Not applicable | [F1, retain, lower-priority fix, validation needed, evidence gap, or justified exception] |
+| [specific check title] | [exact location and conditions] | [rule title or description in plain language] | [specific observation, including evidence for a pass] | Pass / Concern / Fail / Not assessable / Not applicable | [F1, retain, lower-priority fix, validation needed, evidence gap, or justified exception] |
 
 [Repeat for every inventoried component and applicable principle, including screen-level composition checks. Keep individual applicable rules visible. Briefly account for catalog sections and patterns excluded from this scope. Identify uninspected instances when sampling repeated components; separate differing variants and states. Explain all unavailable or non-applicable checks.]
 
@@ -81,8 +87,8 @@ Record inspected states and conditions for each journey, including unavailable e
 
 | Area | Result | Note |
 |---|---|---|
-| Layout, spacing, alignment, and responsive fit | [results or main gaps] | [check IDs] |
-| Hierarchy and visual balance | [results or main gaps] | [check IDs] |
+| Layout, spacing, alignment, and responsive fit | [results or main gaps] | [check titles or defined IDs] |
+| Hierarchy and visual balance | [results or main gaps] | [check titles or defined IDs] |
 | Typography and readability | ... | ... |
 | Color roles and contrast | ... | ... |
 | Component treatment, elevation, and states | ... | ... |
@@ -94,21 +100,37 @@ Record inspected states and conditions for each journey, including unavailable e
 | Smaller viewports, enlarged text, and longer content | ... | ... |
 | AI capabilities, output inspection, and user control, if applicable | ... | ... |
 
+## Independent review
+
+[State whether a fresh reviewer completed, partially completed, or could not perform the second pass. Name the evidence and scope they inspected. Summarize material additions, reordered findings, corrected checks, or any remaining disagreements or gaps. If no material discrepancies were found, state the reviewed scope. If unavailable or limited, identify where only the first auditor’s self-check was possible.]
+
 ## Validation gaps
 
 [For consequential hypotheses, state the missing evidence and a targeted validation: task, representative users or data source, observation needed, and decision it would inform. Omit when there are no material gaps.]
+
+## Identifier key
+
+[If the report displays finding, check, or rule codes, put this section last. Include one entry for each used code and give its specific meaning in plain language. Omit the section when the report has no codes.]
+
+| Identifier | Meaning |
+|---|---|
+| [e.g. F1] | [specific finding title] |
+| [e.g. C1] | [component and property checked] |
+| [e.g. AL01] | [align related elements to a shared edge] |
 ```
 
 ## Reporting rules
 
 - Lead the visual judgment with layout and spacing, then hierarchy. Give each a concrete observation or an evidence limit. Put prioritized fixes before detailed checks and use the impact rubric to order them.
-- Use numbered findings so the user can reference them during remediation.
+- Name the issue or check in every title. Use identifiers when they help cross-reference findings. Verify that every used code has a meaning in the closing key. Keep source-document page numbers out of the delivered report.
 - Include the component verification record for every audit; a broad coverage summary is optional for tightly bounded reviews and never replaces component checks.
+- Integrate confirmed second-pass corrections in the relevant findings and verification rows. Keep the independent-review summary brief and specific about coverage. A lack of new findings does not establish exhaustive coverage.
 - Use a compact journey statement for a single-screen review; do not invent a complete flow. Keep first-time reviewer walkthroughs distinct from representative-user sessions.
 - Include `What is working` only when direct evidence exists.
 - Do not add a score unless requested.
 - Separate complete verification coverage from expanded priority findings. The usual 5-10 finding limit applies only to expanded fixes; keep passes, remaining failures, concerns, and unavailable checks visible in the component record.
-- Apply all relevant book principles to each component. Avoid a cross-product of irrelevant principles, and label additional UX/accessibility checks separately rather than fabricating book citations.
+- Apply each relevant rule independently. Give any check ID a stable meaning. Record what supports a pass, use Not assessable for missing evidence, and use Not applicable for an inapplicable rule. Group repeated instances only when their locations are explicit. Give distinct variants and states their own checks. Identify additional UX or accessibility checks separately from Playbook citations.
 - Before delivery, reconcile the component inventory, verification rows, fix references, and reasons for the verdict. No failed/concerning check may disappear without a fix or explicit disposition.
 - When comparing variants, use one shared context section and evaluate both against the same task; declare the winner only when evidence supports it.
-- When rechecking a fix, report each prior finding as `Resolved`, `Partially resolved`, `Unresolved`, or `Regressed`, with fresh evidence from affected journeys. State separately whether the interface correction and the claimed user outcome were verified.
+- Use the [visual evidence guide](visual-evidence.md) for matched screenshot pairs, explanatory captions, and the comparison artifact.
+- When rechecking a fix, report each prior finding as `Resolved`, `Partially resolved`, `Unresolved`, or `Regressed`, with fresh evidence from affected journeys. State separately whether the interface correction and the claimed user outcome were verified. If a prior report is unavailable, identify the visible baseline issue directly from the supplied evidence and record the limits of live verification.

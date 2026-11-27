@@ -1,10 +1,19 @@
 # UI/UX Playbook audit checks
 
-Primary source: UXPeak, *The UI/UX Playbook: Learn tips, tricks and principles to design beautiful UI designs*. Use the user's attached handbook or the existing workspace copy, `The+UI_UX+Playbook+-+Learn+tips+and+tricks+to+design+beautiful+UI+designs.pdf`. This edition has 144 PDF pages. Citations below use **printed pages**; add one to locate the corresponding physical PDF page. The cover and contents orient the reader; pp. 2–5 frame UI and UX, p. 109 introduces the bonus chapter, and pp. 142–143 offer next steps for learning. These framing pages do not add standalone checks.
+Primary source: UXPeak, *The UI/UX Playbook: Learn tips, tricks and principles to design beautiful UI designs*. Use the user's attached handbook or the existing workspace copy, `The+UI_UX+Playbook+-+Learn+tips+and+tricks+to+design+beautiful+UI+designs.pdf`. This edition has 144 PDF pages. Locations in this catalog use **printed pages**. Add one to locate the corresponding physical PDF page. The cover and contents orient the reader; pp. 2–5 frame UI and UX, p. 109 introduces the bonus chapter, and pp. 142–143 offer next steps for learning. These framing pages do not add standalone checks.
 
-This catalog covers the design and interaction guidance across pp. 6–141. Use these IDs to select checks by component, state, and screen. Check every relevant rule independently and cite its narrow printed page range. Consult the original pages, including the visual comparison, when an example, exception, or threshold drives a finding. The source PDF controls over this index. If the handbook is unavailable, use the catalog and disclose that the original pages were not inspected.
+This catalog covers the design and interaction guidance across pp. 6–141. Use these IDs to select checks by component, state, and screen. Check every relevant rule independently. Use the page ranges to look up the source material. In the delivered audit, state the applicable rule in plain language and place any used rule code in the closing identifier key. Consult the original pages, including the visual comparison, when an example, exception, or threshold drives a finding. The source PDF controls over this index. If the handbook is unavailable, use the catalog and disclose that the original pages were not inspected.
 
 Treat prescriptions as the book's defaults or examples unless a product requirement or applicable standard makes them mandatory. Note when a platform, writing direction, accessibility need, or product convention justifies a departure. Reserve compliance claims for separate standards verification.
+
+## Find relevant checks
+
+- [Layout and alignment](#alignment-contrast-simplicity-and-whitespace) and [composition and consistency](#layout-balance-and-consistency)
+- [Hierarchy, grouping, and clarity](#visual-hierarchy-proximity-and-clarity)
+- [Typography](#typography), [color](#color), and [component cues](#visual-cues-depth-and-texture)
+- [Interaction cost](#interaction-cost) and [specific UI patterns](#bonus-component-patterns)
+
+Select the sections your scoped components and states call for. Use the full index to identify coverage for broad reviews.
 
 ## Visual hierarchy, proximity, and clarity
 

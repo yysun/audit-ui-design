@@ -16,11 +16,17 @@ At the original viewport size, inspect how the screen is arranged before inspect
 
 Check visual emphasis locally as well as globally: a dominant action in a modal can be appropriate even when the screen behind it has its own primary action. A dashboard can legitimately give equal weight to metrics when comparison is the goal. Confirm the intended role before treating equality as a defect.
 
+## Check interaction when it affects the finding
+
+For static evidence, state the task and mark unobservable behavior as unverified. In a live flow, define an observable outcome, then walk only the steps needed to check it. Open relevant default, loading, empty, error, success, disabled, and focused states. Check responsive fit, long text, enlarged text, and keyboard behavior when they matter to the request. Use reversible scenarios to inspect recovery paths.
+
+Keep interface observations, expert walkthroughs, and representative-user evidence distinct. If research, analytics, or support evidence is available within scope, use it to judge frequency and consequences and record its source and population. Reserve outcome and conformance claims for direct evidence. If a high-impact assumption remains uncertain, name the smallest test needed to resolve it.
+
 ## Substantiate the claim and give a fix that can be checked
 
 - Use the screenshot and identify the exact region. When the visible comparison is enough, describe it directly. When a conclusion depends on a numerical threshold or a token mismatch, verify with rendered properties, layout measurements, or design specs where available. For contrast, judge the actual foreground against the actual rendered background; distinguish a qualitative legibility observation from a measured accessibility check.
 - Give the proposed direction in terms of the observed relationship. Name the existing role or component variant if known. Use exact pixel values, colors, or token names only when the evidence supports them. For rechecks, reproduce the same viewport and state and compare the relevant elements again.
-- A visible defect can be confirmed without a completed journey. Label predictions about what users will miss or misinterpret as hypotheses unless independently observed. A preference for a different palette or denser layout is optional unless it solves a documented problem.
+- A visible defect can be confirmed without a completed journey. Label predictions about what users will miss or misinterpret as hypotheses unless independently observed. A preference for a different palette or denser layout is optional unless it solves a documented problem. Consider product constraints and platform conventions when applying a Playbook heuristic.
 
 **Example — emphasis and color roles:** In a settings dialog, “Save changes” and “Reset to defaults” use equally saturated filled blue buttons with matching size and weight. The dialog gives the routine commit and the reset the same visual priority. Keep the filled primary treatment for Save; give Reset the existing lower-emphasis destructive treatment with a text label that conveys the consequence. In the same state, verify that Save is the only filled primary action and Reset remains distinguishable without color.
 
