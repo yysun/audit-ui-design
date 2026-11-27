@@ -1,6 +1,6 @@
 # Audit UI Design
 
-Version: **1.2.0**
+Version: **1.3.0**
 
 An evidence-based Codex skill for reviewing screenshots, Figma exports, live interfaces, local frontends, and multi-screen product flows.
 
@@ -8,8 +8,8 @@ The UI/UX Playbook is the primary standard. The skill inspects the actual interf
 
 ## What it audits
 
-- Task clarity, hierarchy, navigation, and primary actions
-- Layout, alignment, spacing, balance, and responsive fit
+- Layout, alignment, spacing, grouping, and responsive fit
+- Visual hierarchy, balance, task clarity, navigation, and primary actions
 - Typography, color, contrast, icons, imagery, and state differentiation
 - Playbook patterns for forms, icons, shadows, borders, dropdowns, empty and error states
 - Interaction cost, feedback, error prevention, recovery, and mobile reach when relevant
@@ -35,7 +35,7 @@ Restart Codex if the skill does not appear in the current session.
 Attach or reference the interface you want reviewed, then invoke the skill:
 
 ```text
-Use $audit-ui-design to review these screens against the UI/UX Playbook. Show me which elements compete for attention, where colors miscommunicate meaning, and what to change.
+Use $audit-ui-design to review these screens against the UI/UX Playbook. Start with layout, spacing, and grouping, then explain what stands out and what to fix.
 ```
 
 Other useful prompts:
@@ -58,7 +58,7 @@ Every audit requires these three outputs unless you explicitly restrict the deli
 2. **Component-by-component book verification:** exact component/state, applicable Playbook rule ID and printed page, observed evidence, result, and finding or disposition. Results include `Pass`, `Concern`, `Fail`, `Not assessable`, and `Not applicable`; satisfactory checks and evidence gaps remain visible.
 3. **Prioritized fixes:** the most consequential issues, linked to component checks, with impact, concrete changes, and observable verification steps. If no fixes are justified, the report says so explicitly.
 
-The audit starts with each screen’s reading order, then examines groups, components, and their visible states. A finding names the elements being compared, which properties create the issue, and the smallest change that can be verified at the same viewport.
+The visual pass starts with layout, spacing, and grouping, then reviews visual hierarchy, then the remaining applicable Playbook rules. A finding names the elements being compared, which properties create the issue, and the smallest change that can be verified at the same viewport.
 
 The usual 5-10 expanded findings do not limit component coverage. Repeated components may share checks when their locations and inspected samples are explicit; meaningful differences are recorded separately. The catalog maps the full design guidance, including bonus patterns, to individual checks. Use the attached or workspace PDF as the source and open original pages for applicable details. Installations without the PDF can use the bundled catalog and should disclose that evidence limit.
 

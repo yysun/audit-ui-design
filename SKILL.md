@@ -1,8 +1,8 @@
 ---
 name: audit-ui-design
 metadata:
-  version: "1.2.0"
-description: Audit visual UI design on screenshots, Figma exports, prototypes, live interfaces, and local frontends. Identify concrete issues in hierarchy, color roles, typography, spacing, alignment, and component states against the UI/UX Playbook. Use task context to judge impact; use an operational audit for workflow effort alone.
+  version: "1.3.0"
+description: Audit visual UI design on screenshots, Figma exports, prototypes, live interfaces, and local frontends against the UI/UX Playbook. Review layout, spacing, and grouping first, then visual hierarchy, then typography, color, and component states. Rank fixes by user impact. Use an operational audit for workflow effort alone.
 ---
 
 # Audit UI Design
@@ -41,15 +41,13 @@ Inspect the actual screenshot, rendered design, or live UI before judging it. Ca
 
 ### 2. Inspect the visual design before walking flows
 
-Use the [visual inspection guide](references/visual-inspection.md). For every scoped screen, compare its intended reading and action order with the order implied by size, weight, contrast, color, and placement. Then inspect local groups and component variants. Name the elements that compete or should be seen together and the specific visual properties that cause the result.
+Use the [visual inspection guide](references/visual-inspection.md). For each scoped screen, start with the whole layout at its actual viewport and inspect in this order unless the user requests a narrower focus:
 
-Check these dimensions wherever applicable, even when the screen works functionally:
+1. **Layout, spacing, and grouping.** Check alignment, shared edges, padding, and the gaps between related elements and between groups. Confirm that labels, actions, and feedback stay with their content as space changes. Record a specific screen-level result for layout and spacing, including the material evidence gap when the available view cannot establish the result.
+2. **Visual hierarchy and balance.** Verify the intended reading and action order. Compare the focal point, primary and secondary actions, current state, and supporting information using placement, size, weight, and contrast.
+3. **Other applicable Playbook rules.** Check typography and readability, color roles and non-color cues, and component styling, consistency, and states.
 
-1. **Hierarchy and balance:** first focal point, supporting information, primary versus secondary actions, and distribution of visual weight.
-2. **Color and contrast:** roles for accents, status, selection, and actions; foreground/background legibility; redundant non-color cues.
-3. **Typography:** distinct text roles, weight, line height, density, and readability at the supplied viewport.
-4. **Spacing, alignment, and grouping:** within-group versus between-group gaps, shared axes, padding, and proportions.
-5. **Components and states:** equivalent variants, selected/disabled/focus treatment, icon style, boundaries, and elevation.
+This order sets the emphasis of inspection and visual reporting. Keep every applicable component check. Use the [rubric](references/evaluation-rubric.md#priority-order) to rank fixes by user impact.
 
 Record concrete visual observations or evidence gaps for applicable dimensions. Use measured values or verified design tokens when obtainable and useful; otherwise describe visible relationships. Do not infer user gaze from visual prominence. Do not invent pixel values, source tokens, contrast ratios, or brand rules.
 

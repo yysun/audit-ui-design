@@ -95,6 +95,8 @@ Rank findings using judgment in this order:
 
 Unknown frequency is an evidence gap, not zero impact. Repeated screens establish design scope, not usage frequency. A plausible severe issue with weak evidence may warrant validation before implementation.
 
+When severity, reach, confidence, and scope are comparable, prioritize layout, spacing, and grouping first, then visual hierarchy, then other visual refinements. A task blocker, accessibility barrier, or misleading status can rank ahead of layout refinements when its user impact is greater.
+
 Record implementation effort separately as a rough estimate with its basis, or `Unknown`. Use dependencies and effort to sequence similarly important fixes; they do not downgrade user harm.
 
 ## Strengths

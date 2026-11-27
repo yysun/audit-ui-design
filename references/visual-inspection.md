@@ -4,14 +4,14 @@ Use this guide to turn the [Playbook principles](ui-design-rules.md) into inspec
 
 ## Look at the whole screen, then compare the parts
 
-At the original viewport size, form a first impression before inspecting DOM or enlarging a crop. Identify the visual anchors in the first viewport and compare them to what the screen is for. At component scale, inspect the particular labels, boundaries, and states responsible for the impression. Separate the screen's visible prominence cues from any prediction about what users notice first.
+At the original viewport size, inspect how the screen is arranged before inspecting the DOM or enlarging a crop. Check grouping and alignment across the whole screen, then inspect the spacing inside each region. Next compare the visible anchors with the screen's purpose. Separate visible prominence cues from predictions about what users notice first.
 
 | Dimension | Compare | Evidence to record |
 |---|---|---|
+| Layout, spacing, and grouping | A label and its own field compared with the next group. Equivalent cards, columns, edges, and baselines. The same group at different available widths | Which gap or axis implies the wrong group, which elements drift, or which content wraps, clips, or overflows. Name the viewport and whether it supports the intended reading order. |
 | Hierarchy and balance | Intended focal point vs. similarly prominent actions, headings, badges, or illustrations | Which elements appear equally or differently weighted, and which cues drive that: position, occupied area, size, weight, contrast, or filled surfaces |
-| Color and contrast | Same role across components; different roles sharing a treatment; text or icon against its actual background | Which use is action, status, selection, or decoration; whether a label, shape, or other cue carries meaning without color; which foreground/background pair is hard to distinguish |
 | Typography | Page title, section heading, body, metadata, labels, and values where they appear together | Roles that collapse or reverse because of size, weight, contrast, line height, or line length; where wrapping or truncation breaks a scan path |
-| Spacing and alignment | A label and its own field vs. the next group; equivalent cards, columns, edges, or baselines | Which gaps or axes imply the wrong group; which repeated elements drift; whether container whitespace supports focus or interrupts the reading order |
+| Color and contrast | Same role across components; different roles sharing a treatment; text or icon against its actual background | Which use is action, status, selection, or decoration; whether a label, shape, or other cue carries meaning without color; which foreground/background pair is hard to distinguish |
 | Components and states | Same action or state across surfaces; default vs. selected, disabled, hover, or focus states where visible | The actual variant differences in fill, border, icon style, radius, or elevation and whether those differences represent meaning consistently |
 
 Check visual emphasis locally as well as globally: a dominant action in a modal can be appropriate even when the screen behind it has its own primary action. A dashboard can legitimately give equal weight to metrics when comparison is the goal. Confirm the intended role before treating equality as a defect.

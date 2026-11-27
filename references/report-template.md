@@ -9,7 +9,7 @@ Adapt supporting sections to the request. The overall verdict with reasons, comp
 
 [State the verdict for the inspected scope and the first decision to make. Apply the rubric; avoid implying release approval or user validation.]
 
-- **Visual judgment:** [name the specific elements and the relative emphasis, color, type, spacing, or component treatment that drives the verdict]
+- **Visual judgment:** [start with layout, spacing, and grouping evidence. Follow with hierarchy, then other visual checks that drive the verdict]
 - **Task support, if reviewed:** [separate observation tied to the journey]
 - **Decisive component results:** [check/finding IDs that determine the verdict; explain systemic versus localized impact]
 - **Limits:** [what the verdict covers and material evidence gaps]
@@ -81,10 +81,10 @@ Record inspected states and conditions for each journey, including unavailable e
 
 | Area | Result | Note |
 |---|---|---|
+| Layout, spacing, alignment, and responsive fit | [results or main gaps] | [check IDs] |
 | Hierarchy and visual balance | [results or main gaps] | [check IDs] |
-| Color roles and contrast | ... | ... |
 | Typography and readability | ... | ... |
-| Layout, spacing, alignment, and responsive fit | ... | ... |
+| Color roles and contrast | ... | ... |
 | Component treatment, elevation, and states | ... | ... |
 | Interaction, feedback, and recovery | ... | ... |
 | Cross-screen consistency | ... | ... |
@@ -101,7 +101,7 @@ Record inspected states and conditions for each journey, including unavailable e
 
 ## Reporting rules
 
-- Lead with the visual judgment and its evidence. Put prioritized fixes before detailed checks. A serious operational finding can rank first without replacing the visual judgment.
+- Lead the visual judgment with layout and spacing, then hierarchy. Give each a concrete observation or an evidence limit. Put prioritized fixes before detailed checks and use the impact rubric to order them.
 - Use numbered findings so the user can reference them during remediation.
 - Include the component verification record for every audit; a broad coverage summary is optional for tightly bounded reviews and never replaces component checks.
 - Use a compact journey statement for a single-screen review; do not invent a complete flow. Keep first-time reviewer walkthroughs distinct from representative-user sessions.

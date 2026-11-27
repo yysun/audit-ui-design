@@ -1,4 +1,4 @@
 interface:
   display_name: "Audit UI Design"
   short_description: "Visual UI audit against the UI/UX Playbook"
-  default_prompt: "Use $audit-ui-design to audit this interface against the UI/UX Playbook. Show concrete issues in hierarchy, color, typography, spacing, and component states, with page references and prioritized fixes."
+  default_prompt: "Use $audit-ui-design to audit this interface against the UI/UX Playbook, starting with layout and spacing, then visual hierarchy. Include page references and fixes ranked by user impact."
